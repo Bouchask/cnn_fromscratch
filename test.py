@@ -15,8 +15,9 @@ def test():
     print(f"Test size: {test_data.X.shape}")
 
     print("Loading model...")
+    # Only load a checkpoint you generated or trust: pickle can execute code.
     try:
-        with open('cnn_model.pkl', 'rb') as f:
+        with open('cnn_model.ok', 'rb') as f:
             model = pickle.load(f)
     except FileNotFoundError:
         print("Model file not found! Please run train.py first.")

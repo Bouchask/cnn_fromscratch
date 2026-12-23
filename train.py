@@ -20,10 +20,11 @@ def delta_cross_entropy(probs, y_true):
     grad = grad / n_samples
     return grad
 
-def get_batches(X, y, batch_size):
+def get_batches(X, y, batch_size, shuffle=True):
     n_samples = X.shape[0]
     indices = np.arange(n_samples)
-    np.random.shuffle(indices)
+    if shuffle:
+        np.random.shuffle(indices)
     
     for start in range(0, n_samples, batch_size):
         end = min(start + batch_size, n_samples)
@@ -70,7 +71,7 @@ def train():
         # Run in batches to avoid OOM if validation set is large, though 10k is fine.
         # But let's be safe.
         val_preds = []
-        for X_val_batch, _ in get_batches(val_data.X, val_data.y, batch_size=256):
+        for X_val_batch, _ in get_batches(val_data.X, val_data.y, batch_size=256, shuffle=False):
             _, probs_val = model.forward(X_val_batch)
             val_preds.append(np.argmax(probs_val, axis=1))
             
